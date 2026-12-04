@@ -30,6 +30,13 @@ public class Patient
             throw new ArgumentException("Condition name cannot be null or empty.", nameof(conditionName));
         }
 
+        if (Conditions.Any(c =>
+                string.Equals(c.Name, conditionName, StringComparison.OrdinalIgnoreCase)))
+        {
+            throw new InvalidOperationException(
+                $"Condition '{conditionName}' already exists for this patient.");
+        }
+
         var condition = new Condition(conditionName);
         Conditions.Add(condition);
         return condition;
