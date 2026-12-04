@@ -9,8 +9,13 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<PatientRegistryDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("PatientRegistryDb")));
 
-
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<PatientRegistryDbContext>();
+    await db.Database.MigrateAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {
