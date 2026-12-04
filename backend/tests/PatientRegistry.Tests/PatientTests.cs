@@ -32,6 +32,13 @@ public class PatientTests
     {
         Assert.Throws<ArgumentException>(() => new Patient(name!, new DateTime(1990, 1, 1)));
     }
+    
+    [Fact]
+    public void Constructor_FutureDateOfBirth_Throws()
+    {
+        var future = DateTime.Today.AddDays(1);
+        Assert.Throws<ArgumentException>(() => new Patient("Flott Navn", future));
+    }
 
     // ---- Conditions ----
 
