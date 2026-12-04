@@ -10,6 +10,7 @@ public class ConditionConfiguration : IEntityTypeConfiguration<Condition>
     {
         builder.HasKey(c => c.Id);
         builder.Property(c => c.Name).HasMaxLength(100).IsRequired();
+        builder.HasIndex(c => new { c.PatientId, c.Name }).IsUnique();
         builder.Property(c => c.PatientId).IsRequired();
     }
 }
