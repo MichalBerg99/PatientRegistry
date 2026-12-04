@@ -18,6 +18,11 @@ public class Patient
             throw new ArgumentException("Name cannot be null or empty.", nameof(name));
         }
 
+        if (dateOfBirth.Date > DateTime.Today)
+        {
+            throw new ArgumentException("Date of birth cannot be in the future.", nameof(dateOfBirth));
+        }
+
         Id = Guid.NewGuid();
         Name = name.Trim();
         DateOfBirth = dateOfBirth;
