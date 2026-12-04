@@ -25,7 +25,6 @@ namespace PatientRegistry.Api.Migrations
             modelBuilder.Entity("PatientRegistry.Api.Domain.Condition", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<string>("Name")
@@ -47,7 +46,6 @@ namespace PatientRegistry.Api.Migrations
             modelBuilder.Entity("PatientRegistry.Api.Domain.Patient", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<DateTime>("DateOfBirth")
