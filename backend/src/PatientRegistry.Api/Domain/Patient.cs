@@ -2,8 +2,42 @@ namespace PatientRegistry.Api.Domain;
 
 public class Patient
 {
-    public Guid Id { get; set; }
-    public string Name { get; set; } = string.Empty;
-    public DateTime DateOfBirth { get; set; }
-    public List<Condition> Conditions { get; set; } = [];
+    public Guid Id { get; private set; }
+    public string Name { get; private set; } = string.Empty;
+    public DateTime DateOfBirth { get; private set; }
+    public List<Condition> Conditions { get; private set; } = [];
+
+    private Patient()
+    {
+    }
+
+    public Patient(string name, DateTime dateOfBirth)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Name cannot be null or empty.", nameof(name));
+        }
+
+        Id = Guid.NewGuid();
+        Name = name.Trim();
+        DateOfBirth = dateOfBirth;
+    }
+
+    public Condition AddCondition(string conditionName)
+    {
+        if (string.IsNullOrWhiteSpace(conditionName))
+        {
+            throw new ArgumentException("Condition name cannot be null or empty.", nameof(conditionName));
+        }
+
+        var condition = new Condition(conditionName);
+        Conditions.Add(condition);
+        return condition;
+    }
+
+    public bool RemoveCondition(Guid conditionId)
+    {
+        var condition = Conditions.FirstOrDefault(c => c.Id == conditionId);
+        return condition is not null && Conditions.Remove(condition);
+    }
 }
