@@ -48,9 +48,11 @@ public class Patient
         return condition is not null && Conditions.Remove(condition);
     }
 
-    public int GetAge()
+    public int GetAge() => GetAge(DateTime.Today);
+
+    public int GetAge(DateTime today)
     {
-        var today = DateTime.Today;
+        today = today.Date;
         var age = today.Year - DateOfBirth.Year;
         if (DateOfBirth.Date > today.AddYears(-age)) age--;
         return age;
