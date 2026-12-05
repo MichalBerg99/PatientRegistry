@@ -17,7 +17,9 @@ public class PatientService(PatientRegistryDbContext dbContext) : IPatientServic
         {
             var term = search.Trim();
             var hasId = Guid.TryParse(term, out Guid id);
-            query = query.Where(p => EF.Functions.ILike(p.Name, $"%{term}%") || (hasId && p.Id == id));
+            query = query.Where(p =>
+                p.Name.ToLower().Contains(term.ToLower()) ||
+                (hasId && p.Id == id));
         }
 
         var patients = await query
