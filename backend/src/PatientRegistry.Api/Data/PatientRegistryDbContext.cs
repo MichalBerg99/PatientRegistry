@@ -7,6 +7,7 @@ public class PatientRegistryDbContext(DbContextOptions<PatientRegistryDbContext>
 {
     public DbSet<Patient> Patients => Set<Patient>();
     public DbSet<Condition> Conditions => Set<Condition>();
+    public DbSet<User> Users => Set<User>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
         => modelBuilder.ApplyConfigurationsFromAssembly(typeof(PatientRegistryDbContext).Assembly);

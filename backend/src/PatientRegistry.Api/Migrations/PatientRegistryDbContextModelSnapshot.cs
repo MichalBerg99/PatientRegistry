@@ -61,6 +61,28 @@ namespace PatientRegistry.Api.Migrations
                     b.ToTable("Patients");
                 });
 
+            modelBuilder.Entity("PatientRegistry.Api.Domain.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserName")
+                        .IsUnique();
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("PatientRegistry.Api.Domain.Condition", b =>
                 {
                     b.HasOne("PatientRegistry.Api.Domain.Patient", null)
