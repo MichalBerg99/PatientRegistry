@@ -35,6 +35,7 @@ public class Patient
             throw new ArgumentException("Condition name cannot be null or empty.", nameof(conditionName));
         }
 
+        conditionName = conditionName.Trim();
         if (Conditions.Any(c =>
                 string.Equals(c.Name, conditionName, StringComparison.OrdinalIgnoreCase)))
         {

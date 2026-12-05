@@ -56,6 +56,7 @@ public class PatientTests
     [Theory]
     [InlineData("diabetes")]
     [InlineData("DIABETES")]
+    [InlineData("  Diabetes  ")]
     public void AddCondition_DuplicateIgnoringCase_Throws(string duplicate)
     {
         var p = Create(new DateTime(1990, 1, 1));
