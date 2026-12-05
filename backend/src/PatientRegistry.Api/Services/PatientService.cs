@@ -20,10 +20,10 @@ public class PatientService(PatientRegistryDbContext dbContext) : IPatientServic
             query = query.Where(p => EF.Functions.ILike(p.Name, $"%{term}%") || (hasId && p.Id == id));
         }
 
-        var patient = await query
+        var patients = await query
             .OrderBy(p => p.Name)
             .ToListAsync();
-        return patient.Select(p => p.ToPatientResponse()).ToList();
+        return patients.Select(p => p.ToPatientResponse()).ToList();
     }
 
     public async Task<PatientResponse?> GetByIdAsync(Guid id)
