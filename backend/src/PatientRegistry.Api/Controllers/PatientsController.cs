@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PatientRegistry.Api.Dtos;
 using PatientRegistry.Api.Services;
@@ -6,6 +7,7 @@ namespace PatientRegistry.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class PatientsController(IPatientService patientService) : ControllerBase
 {
     [HttpGet]
