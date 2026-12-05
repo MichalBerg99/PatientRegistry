@@ -7,15 +7,23 @@ namespace PatientRegistry.Api.Services;
 
 public class PatientService(PatientRegistryDbContext dbContext) : IPatientService
 {
-    public async Task<IReadOnlyList<PatientResponse>> GetAllAsync()
+    public async Task<IReadOnlyList<PatientResponse>> GetAllAsync(string? search)
     {
-        var patients = await dbContext.Patients
+        IQueryable<Patient> query = dbContext.Patients
             .AsNoTracking()
-            .OrderBy(p => p.Name)
-            .Include(p => p.Conditions)
-            .ToListAsync();
+            .Include(p => p.Conditions);
 
-        return patients.Select(p => p.ToPatientResponse()).ToList();
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim();
+            var hasId = Guid.TryParse(term, out Guid id);
+            query = query.Where(p => EF.Functions.ILike(p.Name, $"%{term}%") || (hasId && p.Id == id));
+        }
+
+        var patient = await query
+            .OrderBy(p => p.Name)
+            .ToListAsync();
+        return patient.Select(p => p.ToPatientResponse()).ToList();
     }
 
     public async Task<PatientResponse?> GetByIdAsync(Guid id)
