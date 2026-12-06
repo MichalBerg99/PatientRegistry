@@ -1,1 +1,23 @@
-<p>patient-registry works!</p>
+<h2>Pasientregister</h2>
+
+@if (!loading) {
+  <table>
+    <thead>
+    <tr>
+      <th>Navn</th>
+      <th>Fødselsdato</th>
+      <th>Diagnoser</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (patient of patients; track patient) {
+        <tr>
+          <td>{{ patient.name }}</td>
+          <td>{{ patient.dateOfBirth | date: 'dd.MM.yyyy' }}</td>
+          <td>{{ patient.conditions.join(', ') }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+}
