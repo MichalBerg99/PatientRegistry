@@ -30,7 +30,7 @@ public class TokenService(IOptions<JwtOptions> options, TimeProvider timeProvide
                 new[]
                 {
                     new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
-                    new Claim(JwtRegisteredClaimNames.UniqueName, user.UserName),
+                    new Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
                 }),
             SigningCredentials = new SigningCredentials(
@@ -38,6 +38,6 @@ public class TokenService(IOptions<JwtOptions> options, TimeProvider timeProvide
                 SecurityAlgorithms.HmacSha256)
         };
 
-        return new LoginResponse(_handler.CreateToken(descriptor), expiresAt.UtcDateTime, user.UserName);
+        return new LoginResponse(_handler.CreateToken(descriptor), expiresAt.UtcDateTime, user.Username);
     }
 }

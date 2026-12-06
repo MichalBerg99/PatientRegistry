@@ -1,0 +1,54 @@
+<div class="flex min-h-screen items-center justify-center bg-slate-100 px-4">
+  <form
+    (submit)="onSubmit($event)"
+    novalidate
+    class="w-full max-w-sm space-y-5 rounded-xl bg-white p-8 shadow-md"
+  >
+    <h1 class="text-2xl font-semibold text-slate-800">Pasientregister</h1>
+    <p class="text-sm text-slate-500">Logg inn for å fortsette</p>
+
+    <div>
+      <label for="username" class="mb-1 block text-sm font-medium text-slate-700">Brukernavn</label>
+      <input
+        id="username"
+        type="text"
+        [formField]="loginForm.username"
+        autocomplete="username"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      />
+      @if (loginForm.username().touched() && loginForm.username().invalid()) {
+        @for (e of loginForm.username().errors(); track e) {
+          <p class="mt-1 text-sm text-red-600">{{ e.message }}</p>
+        }
+      }
+    </div>
+
+    <div>
+      <label for="password" class="mb-1 block text-sm font-medium text-slate-700">Passord</label>
+      <input
+        id="password"
+        type="password"
+        [formField]="loginForm.password"
+        autocomplete="current-password"
+        class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+      />
+      @if (loginForm.password().touched() && loginForm.password().invalid()) {
+        @for (e of loginForm.password().errors(); track e) {
+          <p class="mt-1 text-sm text-red-600">{{ e.message }}</p>
+        }
+      }
+    </div>
+
+    @if (error()) {
+      <p class="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{{ error() }}</p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="w-full rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {{ loading() ? 'Logger inn…' : 'Logg inn' }}
+    </button>
+  </form>
+</div>
