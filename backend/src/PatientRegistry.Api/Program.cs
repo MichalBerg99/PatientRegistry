@@ -28,6 +28,18 @@ builder.Services.AddSingleton<ITokenService, TokenService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+const string angularClientPolicy = "AngularClient";
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(angularClientPolicy, policy =>
+    {
+        policy.WithOrigins(allowedOrigins)
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 var jwt = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()
           ?? throw new InvalidOperationException("Jwt config missing");
 
@@ -59,7 +71,7 @@ using (var scope = app.Services.CreateScope())
     var seedUser = builder.Configuration["Seed:Username"];
     var seedPassword = builder.Configuration["Seed:Password"];
     if (!string.IsNullOrWhiteSpace(seedUser) && !string.IsNullOrWhiteSpace(seedPassword)
-        && !await db.Users.AnyAsync(u => u.UserName == seedUser))
+                                             && !await db.Users.AnyAsync(u => u.UserName == seedUser))
     {
         var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
         db.Users.Add(new User(seedUser, hasher.HashPassword(null!, seedPassword)));
@@ -73,9 +85,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseCors(angularClientPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 app.Run();
+
 public partial class Program;

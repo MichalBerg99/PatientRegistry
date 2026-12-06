@@ -12,7 +12,7 @@ const EXPIRY_KEY = 'patient-registry-token-expiry';
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly loginUrl = 'https://localhost:5000/api/auth/login';
+  private readonly loginUrl = 'http://localhost:5000/api/auth/login';
 
   private token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
   readonly isAuthenticated = computed(() => !!this.token() && !this.isExpired());
