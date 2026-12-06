@@ -18,7 +18,7 @@ public class Patient
             throw new ArgumentException("Name cannot be null or empty.", nameof(name));
         }
 
-        if (dateOfBirth.Date > DateTime.Today)
+        if (dateOfBirth.Date > DateTime.UtcNow.Date)
         {
             throw new ArgumentException("Date of birth cannot be in the future.", nameof(dateOfBirth));
         }
@@ -54,7 +54,7 @@ public class Patient
         return condition is not null && Conditions.Remove(condition);
     }
 
-    public int GetAge() => GetAge(DateTime.Today);
+    public int GetAge() => GetAge(DateTime.UtcNow.Date);
 
     public int GetAge(DateTime today)
     {
