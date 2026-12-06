@@ -45,10 +45,23 @@ dotnet test
 
 Integrasjonstestene bruker Testcontainers, så Docker må kjøre.
 
+Det har også blitt utført tester mot endepunkt via postman
+
 ## Designvalg
 
-- Egen JWT-utstedelse for enkelhets skyld.
-- Hemmeligheter som DB-connectionstring og JWT-key ligger i repoet kun fordi dette er en demo. Dette er egentlig fy-fy!
-- Søk treffer navn på parital match, mens ID må være eksakt. Søket trigges når man trykker enter.
-- Administrasjon av en pasient skjer via en overlay som åpnes ved å trykke på en rad i tabellen. Sletting av bruker skjer også via denne.
+- Egen JWT-utstedelse (Vurderte keyCloak, men ble valgt bort her pga. tid og kompleksitet)
+- Db-connectionstring og JWT-key ligger i repoet kun fordi dette er en demo. Dette er egentlig fy-fy!
+- Søk treffer navn på delvis match, mens ID må være eksakt. Søket trigges når man trykker enter.
+- Administrasjon av en pasient skjer via en overlay som åpnes ved å trykke på en rad i tabellen. Sletting av pasient skjer også via denne.
 
+## Bruk av AI
+
+Jeg har brukt GitHub Copilot som sparringspartner og verktøy, ikke som erstatning for egne valg.
+
+**AI hjalp med:**
+- Code-review
+- Generering av demodata, og bistått i implementasjon av overlay-komponenten
+- Generering av testscenarioer, som jeg videre tilpasset ved behov.
+- Utkast til README
+
+All AI-generert kode er lest, testet og tilpasset av meg.
