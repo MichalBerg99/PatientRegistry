@@ -1,7 +1,13 @@
-@if (auth.isAuthenticated()) {
-  <header>
-    <span>Innlogget som: {{ auth.username() }}</span>
-    <button type="button" (click)="auth.logout()">Logg ut</button>
-  </header>
-}
-<router-outlet />
+<div class="flex flex-col my-4 mx-8 gap-2">
+  @if (auth.isAuthenticated()) {
+    <header class="flex justify-between items-center pb-4 gap-8 border-b border-b-gray-400">
+      <span>Innlogget som: {{ auth.username() }}</span>
+      <button class="self-end border py-0.5 px-2 bg-blue-400 text-amber-50 rounded-md" type="button"
+              (click)="auth.logout()">Logg
+        ut
+      </button>
+    </header>
+  }
+
+  <router-outlet />
+</div>
