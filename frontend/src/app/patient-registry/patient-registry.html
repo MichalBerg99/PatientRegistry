@@ -1,23 +1,44 @@
-<h2>Pasientregister</h2>
+<div class="mx-auto max-w-5xl p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h2 class="text-2xl font-semibold text-slate-800">Pasientregister</h2>
+    <button
+      type="button"
+      class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+    >
+      Ny pasient
+    </button>
+  </div>
 
-@if (!loading()) {
-  <table>
-    <thead>
-    <tr>
-      <th>Navn</th>
-      <th>Fødselsdato</th>
-      <th>Diagnoser</th>
-    </tr>
-    </thead>
-    <tbody>
-      @for (patient of patients(); track patient.id) {
-        <tr>
-          <td>{{ patient.name }}</td>
-          <td>{{ patient.dateOfBirth | date: 'dd.MM.yyyy' }}</td>
-          <td>{{ patient.conditions.map(c => c.name).join(', ') }}</td>
-        </tr>
-      }
-    </tbody>
-  </table>
+  @if (error()) {
+    <p class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{{ error() }}</p>
+  }
 
-}
+  @if (loading()) {
+    <p class="text-slate-500">Laster…</p>
+  } @else {
+    <table class="w-full rounded-lg bg-white text-sm shadow">
+      <thead class="bg-slate-100 text-slate-600">
+      <tr>
+        <th>Navn</th>
+        <th>Fødselsdato</th>
+        <th>Diagnoser</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (patient of patients(); track patient.id) {
+          <tr
+            (click)="openPatient(patient)"
+          >
+            <td class="font-medium">{{ patient.name }}</td>
+            <td>{{ patient.dateOfBirth | date: 'dd.MM.yyyy' }}</td>
+            <td>{{ patient.conditions.map((c) => c.name).join(', ') }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="3" class="text-center text-slate-500">Ingen pasienter</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
