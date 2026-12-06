@@ -77,6 +77,11 @@ using (var scope = app.Services.CreateScope())
         db.Users.Add(new User(seedUser, hasher.HashPassword(null!, seedPassword)));
         await db.SaveChangesAsync();
     }
+
+    if (builder.Configuration.GetValue<bool>("Seed:DemoData"))
+    {
+        await DemoDataSeeder.SeedAsync(db);
+    }
 }
 
 if (app.Environment.IsDevelopment())

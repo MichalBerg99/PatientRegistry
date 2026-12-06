@@ -1,6 +1,6 @@
 <h2>Pasientregister</h2>
 
-@if (!loading) {
+@if (!loading()) {
   <table>
     <thead>
     <tr>
@@ -10,11 +10,11 @@
     </tr>
     </thead>
     <tbody>
-      @for (patient of patients; track patient) {
+      @for (patient of patients(); track patient.id) {
         <tr>
           <td>{{ patient.name }}</td>
           <td>{{ patient.dateOfBirth | date: 'dd.MM.yyyy' }}</td>
-          <td>{{ patient.conditions.join(', ') }}</td>
+          <td>{{ patient.conditions.map(c => c.name).join(', ') }}</td>
         </tr>
       }
     </tbody>
