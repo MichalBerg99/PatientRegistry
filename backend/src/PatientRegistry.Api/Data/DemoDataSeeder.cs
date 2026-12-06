@@ -10,7 +10,7 @@ public static class DemoDataSeeder
         ("Ola Nordmann", new DateTime(1958, 3, 14, 0, 0, 0, DateTimeKind.Utc), ["Hypertensjon", "Diabetes type 2"]),
         ("Kari Hansen", new DateTime(1985, 11, 2, 0, 0, 0, DateTimeKind.Utc), ["Astma"]),
         ("Per Olsen", new DateTime(1972, 7, 23, 0, 0, 0, DateTimeKind.Utc), ["Migrene", "Søvnapné"]),
-        ("Ingrid Berg", new DateTime(1999, 1, 30, 0, 0, 0, DateTimeKind.Utc), []),
+        ("Ingrid Olafsen", new DateTime(1999, 1, 30, 0, 0, 0, DateTimeKind.Utc), []),
         ("Lars Johansen", new DateTime(1946, 9, 5, 0, 0, 0, DateTimeKind.Utc),
             ["Atrieflimmer", "Artrose", "Hjertesvikt"]),
         ("Silje Andersen", new DateTime(2012, 5, 18, 0, 0, 0, DateTimeKind.Utc), ["Eksem", "Pollenallergi"]),
