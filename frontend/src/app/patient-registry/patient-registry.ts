@@ -1,11 +1,10 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { PatientService } from '../services/patient-service';
 import { Patient } from '../models/Patient';
 import { PatientOverlay } from '../patient-overlay/patient-overlay';
 
 @Component({
-  imports: [DatePipe, PatientOverlay],
+  imports: [PatientOverlay],
   selector: 'app-patient-registry',
   styleUrl: './patient-registry.css',
   templateUrl: './patient-registry.html',
@@ -18,7 +17,7 @@ export class PatientRegistry implements OnInit {
   patients = signal<Patient[]>([]);
 
   overlayOpen = signal(false);
-  selectedPatient = signal<Patient | null>(null);
+  selected = signal<Patient | null>(null);
 
   ngOnInit() {
     this.loadPatients();
@@ -40,12 +39,12 @@ export class PatientRegistry implements OnInit {
   }
 
   openPatient(patient: Patient) {
-    this.selectedPatient.set(patient);
+    this.selected.set(patient);
     this.overlayOpen.set(true);
   }
 
   openCreate() {
-    this.selectedPatient.set(null);
+    this.selected.set(null);
     this.overlayOpen.set(true);
   }
 

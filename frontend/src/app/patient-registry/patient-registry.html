@@ -45,3 +45,11 @@
     </table>
   }
 </div>
+
+<app-patient-overlay
+  [open]="overlayOpen()"
+  [patient]="selected()"
+  (closed)="overlayOpen.set(false)"
+  (saved)="onSaved($event)"
+  (deleted)="onDeleted($event)"
+/>
