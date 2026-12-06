@@ -9,7 +9,7 @@ Kjøring av koden krever docker
 
 ```bash
 #Naviger til prosjektroten og kjør kommandoen under
-docker compose up --build
+docker compose up -d --build
 ```
 
 - Frontend: http://localhost:4200
