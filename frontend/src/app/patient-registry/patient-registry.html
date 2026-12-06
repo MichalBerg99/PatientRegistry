@@ -1,6 +1,13 @@
 <div class="mx-auto w-full">
-  <div class="mb-4 flex items-center justify-between">
-    <h2 class="text-2xl font-semibold text-slate-800">Pasientregister</h2>
+  <h2 class="text-2xl font-semibold text-slate-800">Pasientregister</h2>
+  <div class="my-4 flex items-center justify-between">
+    <input
+      #searchInput
+      type="text"
+      placeholder="Søk etter pasientnavn eller Id"
+      class="w-full max-w-sm rounded-lg border border-slate-300 px-3 py-2"
+      (keydown.enter)="loadPatients(searchInput.value.trim())"
+    />
     <button
       type="button"
       (click)="openCreate()"

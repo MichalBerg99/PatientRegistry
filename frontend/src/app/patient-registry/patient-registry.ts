@@ -23,10 +23,10 @@ export class PatientRegistry implements OnInit {
     this.loadPatients();
   }
 
-  loadPatients() {
+  loadPatients(search?: string) {
     this.loading.set(true);
     this.error.set(null);
-    this.patientService.getPatients().subscribe({
+    this.patientService.getPatients(search).subscribe({
       next: (patients) => {
         this.patients.set(patients);
         this.loading.set(false);
