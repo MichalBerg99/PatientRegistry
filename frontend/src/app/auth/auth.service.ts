@@ -15,7 +15,11 @@ export class AuthService {
   private readonly loginUrl = 'https://localhost:5000/api/auth/login';
 
   private token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
-  readonly isAuthenticated = computed(() => !!this.token && !this.isExpired());
+  readonly isAuthenticated = computed(() => !!this.token() && !this.isExpired());
+
+  getToken() {
+    return this.isExpired() ? null : this.token();
+  }
 
   login(username: string, password: string): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(this.loginUrl, { username, password }).pipe(
