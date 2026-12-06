@@ -27,7 +27,7 @@ services:
       ConnectionStrings__PatientRegistryDb: "Host=db;Port=5432;Database=patientregistry;Username=patientregistry;Password=et-veldig-sikkert-passord123!"
       Seed__DemoData: "true"
     ports:
-      - "5000:8080"
+      - "5063:8080"
 
   frontend:
     build: ./frontend
