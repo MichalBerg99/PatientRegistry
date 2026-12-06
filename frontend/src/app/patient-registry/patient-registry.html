@@ -1,8 +1,9 @@
-<div class="mx-auto max-w-5xl p-6">
+<div class="mx-auto w-full">
   <div class="mb-4 flex items-center justify-between">
     <h2 class="text-2xl font-semibold text-slate-800">Pasientregister</h2>
     <button
       type="button"
+      (click)="openCreate()"
       class="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
     >
       Ny pasient
@@ -19,8 +20,9 @@
     <table class="w-full rounded-lg bg-white text-sm shadow">
       <thead class="bg-slate-100 text-slate-600">
       <tr>
+        <th>Id</th>
         <th>Navn</th>
-        <th>Fødselsdato</th>
+        <th>Alder</th>
         <th>Diagnoser</th>
       </tr>
       </thead>
@@ -29,13 +31,14 @@
           <tr
             (click)="openPatient(patient)"
           >
-            <td class="font-medium">{{ patient.name }}</td>
-            <td>{{ patient.dateOfBirth | date: 'dd.MM.yyyy' }}</td>
+            <td>{{ patient.id }}</td>
+            <td>{{ patient.name }}</td>
+            <td>{{ patient.age }}</td>
             <td>{{ patient.conditions.map((c) => c.name).join(', ') }}</td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="3" class="text-center text-slate-500">Ingen pasienter</td>
+            <td colspan="4" class="text-center text-slate-500">Ingen pasienter</td>
           </tr>
         }
       </tbody>

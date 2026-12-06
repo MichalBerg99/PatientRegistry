@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { API_URL } from '../api.config';
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { PatientRequest, PatientResponse } from '../models/Patient';
+import { PatientRequest, Patient } from '../models/Patient';
 import { ConditionRequest } from '../models/Condition';
 
 @Injectable({ providedIn: 'root' })
@@ -11,11 +11,11 @@ export class PatientService {
 
   getPatients(search?: string) {
     const params = search ? new HttpParams().set('search', search) : undefined;
-    return this.http.get<PatientResponse[]>(this.apiUrl, { params });
+    return this.http.get<Patient[]>(this.apiUrl, { params });
   }
 
   getPatientById(id: string) {
-    return this.http.get<PatientResponse>(`${this.apiUrl}/${id}`);
+    return this.http.get<Patient>(`${this.apiUrl}/${id}`);
   }
 
   deletePatient(id: string) {
@@ -23,11 +23,11 @@ export class PatientService {
   }
 
   createPatient(patient: PatientRequest) {
-    return this.http.post<PatientResponse>(`${this.apiUrl}`, patient);
+    return this.http.post<Patient>(`${this.apiUrl}`, patient);
   }
 
   addConditionToPatient(patientId: string, condition: ConditionRequest) {
-    return this.http.post<PatientResponse>(`${this.apiUrl}/${patientId}/conditions`, condition);
+    return this.http.post<Patient>(`${this.apiUrl}/${patientId}/conditions`, condition);
   }
 
   removeConditionFromPatient(patiendId: string, conditionId: string) {

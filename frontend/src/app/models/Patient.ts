@@ -1,11 +1,11 @@
-import { ConditionResponse } from './Condition';
+import { Condition } from './Condition';
 
-export interface PatientResponse {
+export interface Patient {
   id: string;
   name: string;
   age: number;
   dateOfBirth: string;
-  conditions: ConditionResponse[];
+  conditions: Condition[];
 }
 
 export interface PatientRequest {
