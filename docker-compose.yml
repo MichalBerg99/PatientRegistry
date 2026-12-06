@@ -15,6 +15,18 @@ services:
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U patientregistry -d patientregistry" ]
       interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    container_name: patientregistry-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__PatientRegistryDb: "Host=db;Port=5432;Database=patientregistry;Username=patientregistry;Password=et-veldig-sikkert-passord123!"
+    ports:
+      - "5000:8080"
 
 volumes:
   postgres_data:

@@ -55,6 +55,16 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<PatientRegistryDbContext>();
     await db.Database.MigrateAsync();
+
+    var seedUser = builder.Configuration["Seed:Username"];
+    var seedPassword = builder.Configuration["Seed:Password"];
+    if (!string.IsNullOrWhiteSpace(seedUser) && !string.IsNullOrWhiteSpace(seedPassword)
+        && !await db.Users.AnyAsync(u => u.UserName == seedUser))
+    {
+        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+        db.Users.Add(new User(seedUser, hasher.HashPassword(null!, seedPassword)));
+        await db.SaveChangesAsync();
+    }
 }
 
 if (app.Environment.IsDevelopment())
