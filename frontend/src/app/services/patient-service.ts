@@ -1,4 +1,4 @@
-import { inject, Injectable, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { API_URL } from '../api.config';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { PatientRequest, PatientResponse } from '../models/Patient';
