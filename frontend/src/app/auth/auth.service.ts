@@ -35,6 +35,7 @@ export class AuthService {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(EXPIRY_KEY);
     this.token.set(null);
+    this.router.navigate(['/login']);
   }
 
   private isExpired() {
