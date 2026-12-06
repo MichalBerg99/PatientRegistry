@@ -13,8 +13,8 @@ public class AuthService(
 {
     public async Task<LoginResponse?> LoginAsync(LoginRequest request)
     {
-        var userName = request.Username.Trim();
-        var user = await context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.UserName == userName);
+        var username = request.Username.Trim();
+        var user = await context.Users.AsNoTracking().FirstOrDefaultAsync(u => u.Username == username);
 
         if (user is null)
         {

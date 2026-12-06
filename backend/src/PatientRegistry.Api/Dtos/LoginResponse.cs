@@ -1,3 +1,3 @@
 namespace PatientRegistry.Api.Dtos;
 
-public record LoginResponse(string AccessToken, DateTime ExpiresAt, string UserName);
+public record LoginResponse(string AccessToken, DateTime ExpiresAt, string Username);
