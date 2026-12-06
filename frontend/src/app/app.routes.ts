@@ -7,4 +7,5 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: 'patients', component: PatientRegistry, canActivate: [authGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'patients' },
+  { path: '**', redirectTo: 'patients' },
 ];
