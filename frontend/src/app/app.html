@@ -1,1 +1,7 @@
+@if (auth.isAuthenticated()) {
+  <header>
+    <span>Innlogget som: {{ auth.username() }}</span>
+    <button type="button" (click)="auth.logout()">Logg ut</button>
+  </header>
+}
 <router-outlet />

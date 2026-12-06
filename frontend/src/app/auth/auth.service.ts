@@ -1,45 +1,85 @@
+import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpClient } from '@angular/common/http';
-import { LoginResponse } from './auth.models';
 import { Observable, tap } from 'rxjs';
+import { API_URL } from '../api.config';
+import { LoginResponse } from './auth.models';
 
-const TOKEN_KEY = 'patient-registry-token';
-const EXPIRY_KEY = 'patient-registry-token-expiry';
-@Injectable({
-  providedIn: 'root',
-})
+interface Session {
+  accessToken: string;
+  expiresAt: number;
+  username: string;
+}
+
+const STORAGE_KEY = 'patient-registry.session';
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly router = inject(Router);
-  private readonly loginUrl = 'http://localhost:5000/api/auth/login';
+  private readonly loginUrl = `${API_URL}/auth/login`;
 
-  private token = signal<string | null>(localStorage.getItem(TOKEN_KEY));
-  readonly isAuthenticated = computed(() => !!this.token() && !this.isExpired());
+  private readonly session = signal<Session | null>(null);
+  private expiryTimer?: ReturnType<typeof setTimeout>;
 
-  getToken() {
-    return this.isExpired() ? null : this.token();
+  readonly isAuthenticated = computed(() => this.session() !== null);
+  readonly username = computed(() => this.session()?.username ?? null);
+
+  constructor() {
+    this.restoreSession();
   }
 
   login(username: string, password: string): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(this.loginUrl, { username, password }).pipe(
-      tap((response) => {
-        this.token.set(response.accessToken);
-        localStorage.setItem(TOKEN_KEY, response.accessToken);
-        localStorage.setItem(EXPIRY_KEY, response.expiresAt);
-      }),
+      tap((response) =>
+        this.setSession({
+          accessToken: response.accessToken,
+          expiresAt: Date.parse(response.expiresAt),
+          username: response.username,
+        }),
+      ),
     );
   }
 
-  logout(): void {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(EXPIRY_KEY);
-    this.token.set(null);
-    this.router.navigate(['/login']);
+  logout(returnUrl?: string): void {
+    this.setSession(null);
+    this.router.navigate(['/login'], returnUrl ? { queryParams: { returnUrl } } : {});
   }
 
-  private isExpired() {
-    const expiry = localStorage.getItem(EXPIRY_KEY);
-    return !expiry || new Date(expiry) < new Date();
+  getToken(): string | null {
+    const session = this.session();
+    if (!session || session.expiresAt <= Date.now()) {
+      return null;
+    }
+    return session.accessToken;
+  }
+
+  isLoginRequest(url: string): boolean {
+    return url === this.loginUrl;
+  }
+
+  private restoreSession(): void {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      const stored = raw ? (JSON.parse(raw) as Session) : null;
+      this.setSession(stored && stored.expiresAt > Date.now() ? stored : null);
+    } catch {
+      this.setSession(null);
+    }
+  }
+
+  private setSession(session: Session | null): void {
+    clearTimeout(this.expiryTimer);
+    this.session.set(session);
+
+    if (!session) {
+      sessionStorage.removeItem(STORAGE_KEY);
+      return;
+    }
+
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    this.expiryTimer = setTimeout(
+      () => this.logout(this.router.url),
+      session.expiresAt - Date.now(),
+    );
   }
 }
