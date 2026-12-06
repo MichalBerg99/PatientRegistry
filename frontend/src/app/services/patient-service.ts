@@ -11,7 +11,7 @@ export class PatientService {
 
   getPatients(search?: string) {
     const params = search ? new HttpParams().set('search', search) : undefined;
-    return this.http.get<PatientResponse[]>(`${this.apiUrl}`, { params });
+    return this.http.get<PatientResponse[]>(this.apiUrl, { params });
   }
 
   getPatientById(id: string) {
