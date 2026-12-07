@@ -14,6 +14,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { form, FormField, maxLength, required, submit } from '@angular/forms/signals';
 import { PatientService } from '../services/patient-service';
 import { Patient } from '../models/Patient';
+import { AuthService } from '../auth/auth.service';
 
 @Component({
   selector: 'app-patient-overlay',
@@ -23,6 +24,7 @@ import { Patient } from '../models/Patient';
 })
 export class PatientOverlay {
   private readonly patientService = inject(PatientService);
+  private readonly authService = inject(AuthService);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   readonly open = input.required<boolean>();

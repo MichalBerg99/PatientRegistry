@@ -3,12 +3,13 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { API_URL } from '../api.config';
-import { LoginResponse } from './auth.models';
+import { LoginResponse, Role } from './auth.models';
 
 interface Session {
   accessToken: string;
   expiresAt: number;
   username: string;
+  role: Role;
 }
 
 const STORAGE_KEY = 'patient-registry.session';
@@ -23,7 +24,7 @@ export class AuthService {
 
   readonly isAuthenticated = computed(() => this.session() !== null);
   readonly username = computed(() => this.session()?.username ?? null);
-
+  readonly role = computed(() => this.session()?.role ?? null);
   constructor() {
     this.restoreSession();
   }
@@ -35,6 +36,7 @@ export class AuthService {
           accessToken: response.accessToken,
           expiresAt: Date.parse(response.expiresAt),
           username: response.username,
+          role: response.role,
         }),
       ),
     );

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using PatientRegistry.Api.Domain;
 using PatientRegistry.Api.Dtos;
 using PatientRegistry.Api.Services;
 
@@ -66,6 +67,7 @@ public class PatientsController(IPatientService patientService) : ControllerBase
     }
 
     [HttpDelete("{id:guid}")]
+    [Authorize(Roles = nameof(Role.Admin))]
     public async Task<IActionResult> Delete(Guid id)
     {
         var result = await patientService.DeleteAsync(id);

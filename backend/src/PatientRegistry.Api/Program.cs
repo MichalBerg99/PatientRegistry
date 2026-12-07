@@ -68,15 +68,18 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<PatientRegistryDbContext>();
     await db.Database.MigrateAsync();
 
-    var seedUser = builder.Configuration["Seed:Username"];
-    var seedPassword = builder.Configuration["Seed:Password"];
-    if (!string.IsNullOrWhiteSpace(seedUser) && !string.IsNullOrWhiteSpace(seedPassword)
-                                             && !await db.Users.AnyAsync(u => u.Username == seedUser))
+    var seedUsers = builder.Configuration.GetSection("Seed:Users").Get<List<SeedUser>>() ?? [];
+    var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
+
+    foreach (var s in seedUsers)
     {
-        var hasher = scope.ServiceProvider.GetRequiredService<IPasswordHasher<User>>();
-        db.Users.Add(new User(seedUser, hasher.HashPassword(null!, seedPassword)));
-        await db.SaveChangesAsync();
+        if (string.IsNullOrWhiteSpace(s.Username) || string.IsNullOrWhiteSpace(s.Password)) continue;
+        if (await db.Users.AnyAsync(u => u.Username == s.Username)) continue;
+
+        db.Users.Add(new User(s.Username, hasher.HashPassword(null!, s.Password), s.Role));
     }
+
+    await db.SaveChangesAsync();
 
     if (builder.Configuration.GetValue<bool>("Seed:DemoData"))
     {
