@@ -62,6 +62,6 @@ Jeg har brukt GitHub Copilot som sparringspartner og verktøy, ikke som erstatni
 - Kvalitetskontroll av egen kode, og eventuelle forslag til forbedringer
 - Generering av demodata, og bistått i implementasjon av overlay-komponenten
 - Generering av testscenarioer, som jeg videre tilpasset ved behov.
-- Utkast til README
+- Utkast til README og dokumentasjon
 
 All AI-generert kode er lest, testet og tilpasset av meg.
