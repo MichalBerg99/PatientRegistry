@@ -111,9 +111,9 @@ public class PatientsApiTests(ApiFactory factory)
     }
 
     [Fact]
-    public async Task Delete_Existing_Returns204ThenNotFound()
+    public async Task Delete_AsAdmin_Returns204ThenNotFound()
     {
-        var client = await factory.CreateAuthenticatedClientAsync();
+        var client = await factory.CreateAdminClientAsync();
         var patient = await CreateAsync(client, "Slett Meg");
 
         var first = await client.DeleteAsync($"/api/patients/{patient.Id}");
@@ -121,5 +121,26 @@ public class PatientsApiTests(ApiFactory factory)
 
         Assert.Equal(HttpStatusCode.NoContent, first.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, second.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_AsUser_Returns403AndPatientIsKept()
+    {
+        var user = await factory.CreateAuthenticatedClientAsync();
+        var patient = await CreateAsync(user, "Skal Ikke Slettes");
+
+        var response = await user.DeleteAsync($"/api/patients/{patient.Id}");
+        var fetched = await user.GetAsync($"/api/patients/{patient.Id}");
+
+        Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, fetched.StatusCode);
+    }
+
+    [Fact]
+    public async Task Delete_Anonymous_Returns401()
+    {
+        var response = await factory.CreateClient().DeleteAsync($"/api/patients/{Guid.NewGuid()}");
+
+        Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
     }
 }
