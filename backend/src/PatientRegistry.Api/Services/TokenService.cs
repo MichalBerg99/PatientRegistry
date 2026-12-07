@@ -31,13 +31,15 @@ public class TokenService(IOptions<JwtOptions> options, TimeProvider timeProvide
                 {
                     new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
                     new Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
-                    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                    new Claim(ClaimTypes.Role, user.Role.ToString())
                 }),
             SigningCredentials = new SigningCredentials(
                 new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.Key)),
                 SecurityAlgorithms.HmacSha256)
         };
 
-        return new LoginResponse(_handler.CreateToken(descriptor), expiresAt.UtcDateTime, user.Username);
+        return new LoginResponse(_handler.CreateToken(descriptor), expiresAt.UtcDateTime, user.Username,
+            user.Role.ToString());
     }
 }

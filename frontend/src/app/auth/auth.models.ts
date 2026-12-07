@@ -7,4 +7,7 @@ export interface LoginResponse {
   accessToken: string;
   expiresAt: string;
   username: string;
+  role: Role;
 }
+
+export type Role = 'Admin' | 'User';
