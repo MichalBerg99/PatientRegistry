@@ -15,7 +15,12 @@ docker compose up -d --build
 - Frontend: http://localhost:4200
 - API: http://localhost:5063/api
 
-**Innlogging:** En demobruker blir automatisk opprettet ved oppstart`admin` / `Admin123!`
+**Innlogging:** To demobrukere blir automatisk opprettet ved oppstart
+
+`admin` / `Admin123!`
+`user` / `User123!`
+
+Forskjellen på disse er at `Admin`-rollen er påkrevd for sletting av en pasient. Slett-knappen blir derfor skjult for brukere som ikke har denne rollen. Man må derfor være innlogget som `admin`-brukeren for at knappen skal vises i pasient-overlayen. 
 
 Databasen migreres og fylles med demodata automatisk. Ved behov for å nullstille: `docker compose down -v`.
 
