@@ -53,12 +53,12 @@ export class PatientOverlay {
 
   constructor() {
     effect(() => {
-      const el = this.dialog().nativeElement;
-      if (this.open() && !el.open) {
+      const element = this.dialog().nativeElement;
+      if (this.open() && !element.open) {
         untracked(() => this.reset());
-        el.showModal();
-      } else if (!this.open() && el.open) {
-        el.close();
+        element.showModal();
+      } else if (!this.open() && element.open) {
+        element.close();
       }
     });
   }
