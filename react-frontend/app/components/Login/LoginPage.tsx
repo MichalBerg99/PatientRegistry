@@ -1,12 +1,12 @@
-import { useState, type FormEvent } from "react";
-import { useAuth } from "../../Context/AuthContext";
+import {useState, type FormEvent} from "react";
+import {useAuth} from "~/Context/AuthContext";
 
 export default function LoginPage() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState("");
-    const { login } = useAuth();
+    const {login} = useAuth();
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -24,7 +24,8 @@ export default function LoginPage() {
 
     return (
         <section className="mx-auto flex min-h-[70vh] w-full max-w-md items-center px-4 py-12">
-            <div className="w-full rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
+            <div
+                className="w-full rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-800 dark:bg-gray-900">
                 <div className="mb-8">
                     <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400">
                         Pasientregister

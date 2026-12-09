@@ -55,7 +55,7 @@ function getErrorMessage(value: unknown): string | undefined {
     return undefined;
 }
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({children}: { children: ReactNode }) {
     const [user, setUser] = useState<AuthUser | null>(null);
     const [isReady, setIsReady] = useState(false);
 
@@ -100,8 +100,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
             response = await fetch("/api/auth/login", {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ username, password }),
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({username, password}),
             });
         } catch {
             throw new Error("Kunne ikke kontakte API-et. Kontroller at backend kjører.");
@@ -129,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }, []);
 
     const value = useMemo(
-        () => ({ user, isReady, login, logout }),
+        () => ({user, isReady, login, logout}),
         [user, isReady, login, logout],
     );
 
