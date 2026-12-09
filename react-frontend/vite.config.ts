@@ -4,6 +4,11 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [tailwindcss(), reactRouter()],
+  server: {
+    proxy: {
+      "/api": "http://localhost:5063",
+    },
+  },
   resolve: {
     tsconfigPaths: true,
   },

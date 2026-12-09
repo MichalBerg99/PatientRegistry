@@ -10,6 +10,7 @@ import {
 import type {Route} from "./+types/root";
 import "./app.css";
 import {type ReactNode} from "react";
+import { AuthProvider, useAuth } from "./Context/AuthContext";
 
 export const links: Route.LinksFunction = () => [
     {rel: "preconnect", href: "https://fonts.googleapis.com"},
@@ -43,7 +44,38 @@ export function Layout({children}: { children: ReactNode }) {
 }
 
 export default function App() {
-    return <Outlet/>;
+    return (
+        <AuthProvider>
+            <ApplicationLayout />
+        </AuthProvider>
+    );
+}
+
+function ApplicationLayout() {
+    const { user, logout } = useAuth();
+
+    return (
+        <>
+            {user && (
+                <header className="flex items-center justify-between border-b border-gray-200 px-4 py-3 dark:border-gray-800">
+                    <span className="font-semibold">PatientRegistry</span>
+                    <div className="flex items-center gap-4">
+                        <span>{user.username}</span>
+                        <button
+                            className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700"
+                            onClick={logout}
+                            type="button"
+                        >
+                            Logg ut
+                        </button>
+                    </div>
+                </header>
+            )}
+            <main>
+                <Outlet />
+            </main>
+        </>
+    );
 }
 
 export function ErrorBoundary({error}: Route.ErrorBoundaryProps) {
