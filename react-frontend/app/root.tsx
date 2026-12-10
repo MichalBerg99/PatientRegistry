@@ -1,7 +1,9 @@
 import {
     isRouteErrorResponse,
+    Link,
     Links,
     Meta,
+    NavLink,
     Outlet,
     Scripts,
     ScrollRestoration,
@@ -27,7 +29,7 @@ export const links: Route.LinksFunction = () => [
 
 export function Layout({children}: { children: ReactNode }) {
     return (
-        <html lang="en">
+        <html lang="nb">
         <head>
             <meta charSet="utf-8"/>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -57,14 +59,35 @@ function ApplicationLayout() {
     return (
         <>
             {user && (
-                <header
-                    className="flex items-center justify-between border-b border-gray-200 py-3 dark:border-gray-800">
-                    <span className="font-semibold">PatientRegistry</span>
-                    <div>
-                        <nav className="cursor-pointer">Register</nav>
-                    </div>
+                <header className="flex items-center justify-between border-b border-gray-200 px-6 py-4 dark:border-gray-800">
+                    <NavLink className="font-semibold" to="/">
+                        Pasientregister
+                    </NavLink>
+                    <nav aria-label="Hovedmeny" className="flex items-center gap-6">
+                        <NavLink
+                            className={({isActive}) =>
+                                isActive
+                                    ? "font-semibold text-blue-700 dark:text-blue-400"
+                                    : "text-gray-600 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-400"
+                            }
+                            end
+                            to="/"
+                        >
+                            Hjem
+                        </NavLink>
+                        <NavLink
+                            className={({isActive}) =>
+                                isActive
+                                    ? "font-semibold text-blue-700 dark:text-blue-400"
+                                    : "text-gray-600 hover:text-blue-700 dark:text-gray-300 dark:hover:text-blue-400"
+                            }
+                            to="/pasientregister"
+                        >
+                            Pasientregister
+                        </NavLink>
+                    </nav>
                     <div className="flex items-center gap-4">
-                        <span>{user.username}</span>
+                        <span className="text-sm text-gray-600 dark:text-gray-300">{user.username}</span>
                         <button
                             className="rounded-md border border-gray-300 px-3 py-1.5 text-sm dark:border-gray-700"
                             onClick={logout}
@@ -75,7 +98,7 @@ function ApplicationLayout() {
                     </div>
                 </header>
             )}
-            <main className="mt-4">
+            <main className="px-6 py-8">
                 <Outlet/>
             </main>
         </>

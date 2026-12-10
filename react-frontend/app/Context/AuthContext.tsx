@@ -7,6 +7,7 @@ import {
     useState,
     type ReactNode,
 } from "react";
+import { clearPatientQueryCache } from "../components/PatientRegistry/patientQueryCache";
 
 const STORAGE_KEY = "patient-registry.auth";
 
@@ -78,6 +79,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
     }, []);
 
     const logout = useCallback(() => {
+        clearPatientQueryCache();
         sessionStorage.removeItem(STORAGE_KEY);
         setUser(null);
     }, []);
@@ -124,6 +126,7 @@ export function AuthProvider({children}: { children: ReactNode }) {
             throw new Error("API-et returnerte et ugyldig innloggingssvar.");
         }
 
+        clearPatientQueryCache();
         sessionStorage.setItem(STORAGE_KEY, JSON.stringify(result));
         setUser(result);
     }, []);
